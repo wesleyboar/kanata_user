@@ -3,6 +3,8 @@
 (defcfg
   process-unmapped-keys yes
   concurrent-tap-hold yes
+  ;; Keeps Caps, Space, etc. working while the Right Shift arrows are locked.
+  delegate-to-first-layer yes
 )
 
 (defsrc
@@ -13,18 +15,14 @@
   lmet lalt spc  ralt rmet rctl
 )
 
+(defvirtualkeys
+  lbrace S-[
+  rbrace S-]
+)
+
 (defalias
   mir (tap-hold-release 200 200 spc (layer-while-held spc-mirror))
-  nav-toggle (switch
-    ((layer base)) (layer-switch nav) break
-    ((layer nav))  (layer-switch base) break
-    ()             XX break
-  )
-  pun (tap-dance 200 (
-    (tap-hold-release 200 200 caps (layer-while-held cap-punct))
-    @nav-toggle
-  ))
-  nvc (tap-dance 200 (lctl @nav-toggle))
+  cps (tap-hold-release 200 200 caps (layer-while-held nav))
   paren-q (switch
     ((and lsft lalt)) [ break
     (lsft) S-9 break
@@ -35,9 +33,11 @@
     (lsft) S-0 break
     ()      ] break
   )
-  pun-d (switch
-    (lsft) del break
-    ()      bspc break
+  brace-q (tap-hold 0 300 @paren-q (on-release tap-vkey lbrace))
+  brace-w (tap-hold 0 300 @paren-e (on-release tap-vkey rbrace))
+  nav-r (switch
+    (lsft) (macro spc spc spc spc) break
+    ()     spc break
   )
   nav-z (switch
     ((or lmet rmet)) z break
@@ -51,17 +51,21 @@
     ((or lmet rmet)) c break
     ()               , break
   )
-  punc-spc  lsft
-  punc-d    @pun-d
+  rlock (switch
+    ((base-layer nav-right)) (layer-switch base) break
+    ()                       (layer-switch nav-right) break
+  )
+  rnv (tap-dance 300 (
+    (tap-hold-release 200 200 rsft (layer-while-held nav-right))
+    @rlock
+  ))
 )
 
-;; Double-tapping Caps enters and exits the persistent navigation layer.
-;; Space+Caps produces Return while in NAV.
+;; Hold Caps for navigation (ESDF arrows); hold Right Shift for JKIL arrows.
+;; Double-tap Right Shift to lock or unlock the JKIL arrows.
+;; A single tap sends Right Shift (for Mouseless).
 ;; Q/W produce parentheses when the layer's Shift key is held.
-(defchordsv2
-  (spc caps)  ret        500 all-released (base cap-punct spc-mirror)
-)
-
+;; In NAV, hold Q/W for 300 ms and release for { }.
 (defoverrides
   (lsft bspc) (del)
 )
@@ -69,31 +73,31 @@
 (deflayer base
   grv  1    2    3    4    5    6    7    8    9    0    -    =   
   bspc tab  q    w    e    r    t    y    u    i    o    p    [    ]   
-  \    @pun a    s    d    f    g    h    j    k    l    ;    '    ret 
-  lsft z    x    c    v    b    n    m    ,    .    /    rsft lctl
+  \    @cps a    s    d    f    g    h    j    k    l    ;    '    ret 
+  lsft z    x    c    v    b    n    m    ,    .    /    @rnv lctl
   lmet lalt @mir ralt rmet rctl
 )
 
 (deflayer spc-mirror
   grv  6    7    8    9    0    1    2    3    4    5    _    _   
   bspc bspc p    o    i    u    y    t    r    e    w    q    _    _   
-  \    ret  '    l    k    j    h    g    f    d    s    a    _    _   
+  \    ret  ;    l    k    j    h    g    f    d    s    a    _    _   
   lsft /    .    ,    m    n    b    v    c    x    z    rsft lctl
   lmet lalt XX   ralt rmet rctl
 )
 
-(deflayer cap-punct
-  0    -    =    _    _    _    _    _    _    _    _    _    _   
-  _    \    @paren-q @paren-e XX XX   (multi lsft grv) _    _    _    _    _    _    _   
-  _    _    '    ;    @pun-d  _    grv  _    _    _    _    _    _    _
-  _    /    .    ,    _    _    _    _    _    _    _    _    _
-  _    _    @punc-spc _    _    _   
-)
-
 (deflayer nav
   _    -    =    _    _    _    _    _    _    _    _    _    _
-  _    bspc  @paren-q @paren-e up spc  tab  _    _    _    _    _    _    _
-  _    @nvc  _    left down rght S-ret _    _    _    _    _    _    _
-  lalt @nav-z @nav-x @nav-c _ _ _    _    _    _    _    _    _
+  _    \    @brace-q @brace-w up @nav-r grv  _    _    _    _    _    _    _
+  _    _     ;    left down rght S-ret _    _    _    _    _    _    _
+  _    @nav-z @nav-x @nav-c ' _ _    _    _    _    _    _    _
   _    _    lsft _    _    _
+)
+
+(deflayer nav-right
+  _    _    _    _    _    _    _    _    _    _    _    _    _   
+  _    _    _    _    _    _    _    _    _    up   _    _    _    _   
+  _    _    _    _    _    _    _    _    left down rght _    _    _   
+  _    _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _   
 )
