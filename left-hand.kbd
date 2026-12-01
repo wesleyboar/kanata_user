@@ -3,6 +3,12 @@
 (defcfg
   process-unmapped-keys yes
   concurrent-tap-hold yes
+  ;; Keep all physical keyboards on the same Kanata input path; exclude virtual HID devices.
+  macos-dev-names-include (
+    "Apple Internal Keyboard / Trackpad"
+    "JLab GO Keys"
+    "Not Your Keyboard"
+  )
   ;; Keeps Caps, Space, etc. working while the Right Shift arrows are locked.
   delegate-to-first-layer yes
 )
