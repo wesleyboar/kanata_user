@@ -9,6 +9,8 @@
     <string>/opt/homebrew/bin/kanata</string>
     <string>--cfg</string>
     <string>/Users/Shared/_accessibility/kanata_user/left-hand.kbd</string>
+    <string>--port</string>
+    <string>127.0.0.1:10000</string>
   </array>
   <key>UserName</key>
   <string>root</string>
