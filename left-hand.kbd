@@ -96,8 +96,8 @@
 
 (deflayer nav-right
   _    _    _    _    _    _    _    _    _    _    _    _    _   
-  _    _    _    _    _    _    _    _    _    _    up   _    _    _   
-  _    _    _    _    _    _    _    _    _    left down rght _    _   
+  _    _    _    _    _    _    _    _    _    up   _    _    _    _   
+  _    _    _    _    _    _    _    _    left down rght _    _    _   
   _    _    _    _    _    _    _    _    _    _    _    _    _
   _    _    _    _    _    _   
 )
