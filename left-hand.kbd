@@ -9,7 +9,7 @@
     "JLab GO Keys"
     "Not Your Keyboard"
   )
-  ;; Keeps Caps, Space, etc. working while the Right Shift arrows are locked.
+  ;; Keeps Caps, Space, etc. working while the apostrophe arrows are locked.
   delegate-to-first-layer yes
 )
 
@@ -61,15 +61,15 @@
     ((base-layer nav-right)) (layer-switch base) break
     ()                       (layer-switch nav-right) break
   )
-  rnv (tap-dance 300 (
-    (tap-hold-release 200 200 rsft (layer-while-held nav-right))
+  anv (tap-dance 300 (
+    (tap-hold-release 200 200 ' (layer-while-held nav-right))
     @rlock
   ))
 )
 
-;; Hold Caps for navigation (ESDF arrows); hold Right Shift for JKIL arrows.
-;; Double-tap Right Shift to lock or unlock the JKIL arrows.
-;; A single tap sends Right Shift (for Mouseless).
+;; Hold Caps for navigation (ESDF arrows); hold apostrophe for JKIL arrows.
+;; Double-tap apostrophe to lock or unlock the JKIL arrows.
+;; Right Shift remains a normal modifier (and a tap still toggles Mouseless).
 ;; Q/W produce parentheses when the layer's Shift key is held.
 ;; In NAV, hold Q/W for 300 ms and release for { }.
 (defoverrides
@@ -79,8 +79,8 @@
 (deflayer base
   grv  1    2    3    4    5    6    7    8    9    0    -    =   
   bspc tab  q    w    e    r    t    y    u    i    o    p    [    ]   
-  \    @cps a    s    d    f    g    h    j    k    l    ;    '    ret 
-  lsft z    x    c    v    b    n    m    ,    .    /    @rnv lctl
+  \    @cps a    s    d    f    g    h    j    k    l    ;    @anv ret 
+  lsft z    x    c    v    b    n    m    ,    .    /    rsft lctl
   lmet lalt @mir ralt rmet rctl
 )
 
