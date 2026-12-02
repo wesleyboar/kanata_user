@@ -98,7 +98,7 @@
 )
 
 (deflayer spc-mirror
-  grv  6        7        8      9      0     1    _    _    _    _    _        _        bspc 
+  grv  6        7        8      9      0     _    _    _    _    _    _        _        bspc 
   bspc p        o        i      u      y     _    _    _    _    _    _        _        \    
   ret  ;        l        k      j      h     _    _    _    _    _    _        _             
   lsft /        .        ,      m      n     b    _    _    _    _    rsft                   
