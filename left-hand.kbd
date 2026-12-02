@@ -14,11 +14,11 @@
 )
 
 (defsrc
-  grv  1    2    3    4    5    6    7    8    9    0    -    =   
-  bspc tab  q    w    e    r    t    y    u    i    o    p    [    ]   
-  \    caps a    s    d    f    g    h    j    k    l    ;    '    ret 
-  lsft z    x    c    v    b    n    m    ,    .    /    rsft lctl
-  lmet lalt spc  ralt rmet rctl
+  grv  1        2        3      4      5     6    7    8    9    0    -        =        bspc 
+  tab  q        w        e      r      t     y    u    i    o    p    [        ]        \    
+  caps a        s        d      f      g     h    j    k    l    ;    '        ret           
+  lsft z        x        c      v      b     n    m    ,    .    /    rsft                   
+  lctl lalt     lmet                   spc                  rmet ralt rctl                   
 )
 
 (defvirtualkeys
@@ -81,34 +81,34 @@
 )
 
 (deflayer base
-  grv  1    2    3    4    5    6    7    8    9    0    -    =   
-  bspc tab  q    w    e    r    t    y    u    i    o    p    [    ]   
-  \    @cps a    s    d    f    g    h    j    k    l    ;    @anv ret 
-  lsft z    x    c    v    b    n    m    ,    .    /    rsft lctl
-  lmet lalt @mir ralt rmet rctl
+  grv  1        2        3      4      5     6    7    8    9    0    -        =        bspc 
+  tab  q        w        e      r      t     y    u    i    o    p    [        ]        \    
+  @cps a        s        d      f      g     h    j    k    l    ;    @anv     ret           
+  lsft z        x        c      v      b     n    m    ,    .    /    rsft                   
+  lctl lalt     lmet                   @mir                 rmet ralt rctl                   
 )
 
 ;; Pass-through base layer used while Mouseless owns keyboard navigation in free mode.
 (deflayer free-mode
-  grv  1    2    3    4    5    6    7    8    9    0    -    =   
-  bspc tab  q    w    e    r    t    y    u    i    o    p    [    ]   
-  \    caps a    s    d    f    g    h    j    k    l    ;    '    ret 
-  lsft z    x    c    v    b    n    m    ,    .    /    rsft lctl
-  lmet lalt spc ralt rmet rctl
+  grv  1        2        3      4      5     6    7    8    9    0    -        =        bspc 
+  tab  q        w        e      r      t     y    u    i    o    p    [        ]        \    
+  caps a        s        d      f      g     h    j    k    l    ;    '        ret           
+  lsft z        x        c      v      b     n    m    ,    .    /    rsft                   
+  lctl lalt     lmet                   spc                  rmet ralt rctl                   
 )
 
 (deflayer spc-mirror
-  grv  6    7    8    9    0    1    _    _    _    _    _    _   
-  bspc bspc p    o    i    u    y    _    _    _    _    _    _    _   
-  \    ret  ;    l    k    j    h    _    _    _    _    _    _    _   
-  lsft /    .    ,    m    n    b    _    _    _    _    rsft lctl
-  lmet lalt XX   ralt rmet rctl
+  grv  6        7        8      9      0     1    _    _    _    _    _        _        bspc 
+  bspc p        o        i      u      y     _    _    _    _    _    _        _        \    
+  ret  ;        l        k      j      h     _    _    _    _    _    _        _             
+  lsft /        .        ,      m      n     b    _    _    _    _    rsft                   
+  lctl lalt     lmet                   XX                   rmet ralt rctl                   
 )
 
 (deflayer nav
-  _    -    =    _    _    _    _    _    _    _    _    _    _
-  _    bspc @brace-q @brace-w up @nav-r grv  _    _    up    _    _    @brace-q @brace-w
-  _    _     ;    left down rght S-ret _    left down rght _    _    _
-  _    @nav-z @nav-x @nav-c ' \ _    _    _    _    _    _    _
-  _    _    lsft _    _    _
+  _    -        =        _      _      _     _    _    _    _    _    _        _        _    
+  bspc @brace-q @brace-w up     @nav-r grv   _    _    up   _    _    @brace-q @brace-w _    
+  _    ;        left     down   rght   S-ret _    left down rght _    _        _             
+  _    @nav-z   @nav-x   @nav-c '      \     _    _    _    _    _    _                      
+  _    _        _                      lsft                 _    _    _                      
 )
