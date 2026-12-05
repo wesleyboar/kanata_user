@@ -1,6 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Resolve symlinks (e.g. the repo-root link to this script) so it works from anywhere.
+SOURCE="${BASH_SOURCE[0]}"
+while [[ -L "$SOURCE" ]]; do
+  LINK_DIR="$(cd -- "$(dirname -- "$SOURCE")" && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  [[ "$SOURCE" == /* ]] || SOURCE="$LINK_DIR/$SOURCE"
+done
+readonly ROOT="$(cd -- "$(dirname -- "$SOURCE")" && pwd)"
+
 readonly VHID_LABEL='com.wesleyboar.kanata-vhid'
 readonly KANATA_LABEL='com.wesleyboar.kanata'
 readonly VHID_PLIST='/Library/LaunchDaemons/com.wesleyboar.kanata-vhid.plist'
